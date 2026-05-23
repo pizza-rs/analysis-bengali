@@ -2,7 +2,7 @@
 name = "pizza-analysis-bengali"
 version = "0.1.0"
 edition = "2021"
-description = "Bengali language analysis components for Pizza search engine"
+description = "Bengali text analysis plugin for INFINI Pizza"
 license = "MIT"
 
 [features]
