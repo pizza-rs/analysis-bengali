@@ -11,8 +11,14 @@ use crate::stem::BengaliStemFilter;
 use crate::stop::BengaliStopFilter;
 
 pub fn register_all(factory: &mut AnalysisFactory) {
-    factory.register_token_filter("indic_normalization", Box::new(IndicNormalizationFilter::new()));
-    factory.register_token_filter("bengali_normalization", Box::new(BengaliNormalizationFilter::new()));
+    factory.register_token_filter(
+        "indic_normalization",
+        Box::new(IndicNormalizationFilter::new()),
+    );
+    factory.register_token_filter(
+        "bengali_normalization",
+        Box::new(BengaliNormalizationFilter::new()),
+    );
     factory.register_token_filter("bengali_stem", Box::new(BengaliStemFilter::new()));
     factory.register_token_filter("bengali_stop", Box::new(BengaliStopFilter::new()));
 

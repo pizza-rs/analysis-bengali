@@ -48,8 +48,8 @@ fn stem_bengali(word: &str, len: usize) -> String {
     if len > 4 {
         let suffix2: String = chars[len - 2..].iter().collect();
         match suffix2.as_str() {
-            "রা" | "ের" | "কে" | "তে" | "তা" | "নি"
-            | "ছে" | "য়া" | "লো" | "লে" | "লা" | "িত" => {
+            "রা" | "ের" | "কে" | "তে" | "তা" | "নি" | "ছে" | "য়া" | "লো" | "লে" | "লা" | "িত" =>
+            {
                 return chars[..len - 2].iter().collect();
             }
             _ => {}

@@ -25,12 +25,24 @@ impl TokenFilter for BengaliNormalizationFilter {
         for c in text.chars() {
             let normalized = match c {
                 // Chandrabindu → Anusvara
-                '\u{0981}' => { changed = true; '\u{0982}' }
+                '\u{0981}' => {
+                    changed = true;
+                    '\u{0982}'
+                }
                 // Visarga - keep
                 // Nukta removal (normalize nukta-bearing chars)
-                '\u{09DC}' => { changed = true; '\u{09A1}' } // ড়→ড
-                '\u{09DD}' => { changed = true; '\u{09A2}' } // ঢ়→ঢ
-                '\u{09DF}' => { changed = true; '\u{09AF}' } // য়→য
+                '\u{09DC}' => {
+                    changed = true;
+                    '\u{09A1}'
+                } // ড়→ড
+                '\u{09DD}' => {
+                    changed = true;
+                    '\u{09A2}'
+                } // ঢ়→ঢ
+                '\u{09DF}' => {
+                    changed = true;
+                    '\u{09AF}'
+                } // য়→য
                 _ => c,
             };
             result.push(normalized);
